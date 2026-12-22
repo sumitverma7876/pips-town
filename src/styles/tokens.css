@@ -1,0 +1,81 @@
+:root {
+  /* Core */
+  --color-background: #FAF7F0;
+  --color-paper: #FFFFFF;
+  --color-foreground: #2B3A67;
+  --color-ink-soft: #5C6B8A;
+
+  /* Brand and signage */
+  --color-sign: #FEF3C7;
+  --color-sign-ink: #2B3A67;
+  --color-sign-sub: #5C6B8A;
+  --color-sun: #F59E0B;
+
+  /* Action and feedback */
+  --color-primary: #2563EB;
+  --color-primary-edge: #1D4ED8;
+  --color-leaf: #16A34A;
+  --color-leaf-edge: #15803D;
+  --color-leaf-soft: #DCFCE7;
+  --color-sun-soft: oklch(0.95 0.06 88);
+  --color-sun-ink: oklch(0.38 0.09 75);
+  --color-night: oklch(0.3 0.08 270);
+
+  /* Street accents */
+  --color-mango: oklch(0.57 0.16 50);
+  --color-mango-edge: oklch(0.42 0.12 45);
+  --color-parrot: oklch(0.54 0.15 145);
+  --color-parrot-edge: oklch(0.38 0.11 148);
+  --color-peacock: oklch(0.52 0.1 210);
+  --color-peacock-edge: oklch(0.36 0.07 215);
+  --color-gulabi: oklch(0.56 0.17 355);
+  --color-gulabi-edge: oklch(0.4 0.13 355);
+
+  /* Street grounds */
+  --color-mango-ground: oklch(0.82 0.1 125);
+  --color-parrot-ground: oklch(0.8 0.12 140);
+  --color-peacock-ground: oklch(0.88 0.06 88);
+  --color-gulabi-ground: oklch(0.83 0.08 50);
+
+  /* Paper lane */
+  --color-lane: oklch(0.95 0.035 85);
+  --color-lane-d: oklch(0.84 0.06 75);
+
+  /* Locked stops */
+  --color-locked-face: #EFF6FF;
+  --color-locked-edge: #BFDBFE;
+
+  /* Celebration */
+  --color-saffron: oklch(0.78 0.16 62);
+  --color-saffron-2: oklch(0.83 0.15 75);
+
+  /* Pip */
+  --color-pip-body: oklch(0.74 0.12 138);
+  --color-pip-shade: oklch(0.57 0.11 146);
+  --color-pip-highlight: oklch(0.89 0.08 118);
+  --color-pip-ink: oklch(0.36 0.09 150);
+
+  /* Typography */
+  --font-display: 'Baloo 2', 'Mukta', system-ui, sans-serif;
+  --font-kid: 'Baloo 2', 'Mukta', system-ui, sans-serif;
+  --font-parent: 'Mukta', 'Baloo 2', system-ui, sans-serif;
+
+  /* Spacing & Radii */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-paper: 0 4px 12px oklch(0.25 0.06 265 / 0.08), 0 1px 3px oklch(0.25 0.06 265 / 0.06);
+  --shadow-card: 0 8px 24px oklch(0.25 0.06 265 / 0.12), 0 2px 6px oklch(0.25 0.06 265 / 0.06);
+  --shadow-sticker: drop-shadow(0 2px 3px oklch(0.25 0.06 265 / 0.18));
+}

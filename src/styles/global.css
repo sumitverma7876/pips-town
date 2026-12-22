@@ -1,0 +1,191 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #e8e2d5;
+  color: var(--color-foreground);
+  font-family: var(--font-kid);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.app-frame {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  box-shadow: 0 0 40px oklch(0.25 0.06 265 / 0.14);
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.font-kid {
+  font-family: var(--font-kid);
+}
+
+.font-parent {
+  font-family: var(--font-parent);
+}
+
+/* Devanagari-safe line height */
+:lang(hi),
+.lang-hi {
+  line-height: 1.55;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Tactile hover & active press states */
+.tactile-card {
+  transition: transform 100ms ease, box-shadow 100ms ease, border-color 120ms ease, background-color 120ms ease;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tactile-card:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .kid-btn:hover:not(:disabled) {
+    filter: brightness(1.03);
+  }
+}
+
+.tactile-card:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-locked-edge) !important;
+}
+
+.tactile-card[aria-pressed='true']:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--color-primary-edge) !important;
+}
+
+.tactile-icon-btn {
+  color: var(--color-ink-soft);
+  border-radius: var(--radius-md);
+  transition: transform 100ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+@media (hover: hover) {
+  .tactile-icon-btn:hover:not(:disabled) {
+    color: var(--color-foreground);
+    background-color: rgba(37, 99, 235, 0.06);
+  }
+}
+
+.tactile-icon-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keyframes */
+@keyframes pip-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+@keyframes kite-drift {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(6px, -5px) rotate(3deg); }
+}
+
+@keyframes halo-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.1); opacity: 0.85; }
+}
+
+@keyframes rays-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pip-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pip-blink 4.2s infinite;
+}
+
+.animate-kite {
+  animation: kite-drift 5.5s ease-in-out infinite;
+}
+
+.animate-halo {
+  animation: halo-pulse 2.4s ease-in-out infinite;
+}
+
+.animate-rays {
+  animation: rays-spin 28s linear infinite;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(24px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-pop {
+  animation: pop-in 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-slide-up {
+  animation: slide-up 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
