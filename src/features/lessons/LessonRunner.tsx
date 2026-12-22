@@ -10,6 +10,7 @@ import {
   StreetNode,
 } from '../../types/app';
 import { getDisplayText, getSpeechLang, getSpeechText, speakText, stopSpeech } from '../../utils/i18n';
+import { playCorrectSound, playWrongSound } from '../../utils/sounds';
 import { resolveStreetTone } from '../../utils/streetTone';
 
 interface LessonRunnerProps {
@@ -93,6 +94,7 @@ export const LessonRunner: React.FC<LessonRunnerProps> = ({
     if (feedback) return; // Prevent double submission
 
     if (isCorrect) {
+      playCorrectSound();
       if (attemptsOnCurrent === 0) {
         setFirstTryCorrectCount((c) => c + 1);
       }
@@ -104,6 +106,7 @@ export const LessonRunner: React.FC<LessonRunnerProps> = ({
         message: nextCombo >= 2 ? `Great job! ${nextCombo} in a row!` : 'Well done!',
       });
     } else {
+      playWrongSound();
       setCombo(0);
       const nextAttempts = attemptsOnCurrent + 1;
       setAttemptsOnCurrent(nextAttempts);

@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Star } from 'lucide-react';
 import { Pip } from '../../art/Pip';
 import { ObjectArt } from '../../art/Objects';
 import { KidButton } from '../../components/KidButton';
+import { playWinSound } from '../../utils/sounds';
 
 interface WinScreenProps {
   stars: number;
@@ -17,6 +18,9 @@ export const WinScreen: React.FC<WinScreenProps> = ({
   reachedDailyGoalNow,
   onContinue,
 }) => {
+  useEffect(() => {
+    playWinSound();
+  }, []);
   return (
     <div
       className="app-frame"
