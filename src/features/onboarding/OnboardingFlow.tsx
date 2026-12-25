@@ -156,7 +156,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
   if (step === 'consent') {
     return (
-      <div className="app-frame" style={{ padding: '20px', justifyContent: 'space-between' }}>
+      <div key={step} className="app-frame animate-fade-in" style={{ padding: '20px', justifyContent: 'space-between' }}>
         <div>
           <button
             type="button"
@@ -231,7 +231,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
   if (step === 'child') {
     return (
-      <div className="app-frame" style={{ padding: '20px', justifyContent: 'space-between' }}>
+      <div key={step} className="app-frame animate-fade-in" style={{ padding: '20px', justifyContent: 'space-between' }}>
         <div>
           <button
             type="button"
@@ -354,7 +354,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
 
   if (step === 'buddy') {
     return (
-      <div className="app-frame" style={{ padding: '20px', justifyContent: 'space-between' }}>
+      <div key={step} className="app-frame animate-fade-in" style={{ padding: '20px', justifyContent: 'space-between' }}>
         <div>
           <button
             type="button"
@@ -404,7 +404,7 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   }
 
   return (
-    <div className="app-frame" style={{ padding: '20px', justifyContent: 'space-between' }}>
+    <div key={step} className="app-frame animate-fade-in" style={{ padding: '20px', justifyContent: 'space-between' }}>
       <div>
         <button
           type="button"

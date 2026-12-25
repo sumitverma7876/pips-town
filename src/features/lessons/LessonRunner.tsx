@@ -143,6 +143,15 @@ export const LessonRunner: React.FC<LessonRunnerProps> = ({
         : getSpeechText(currentEx.panels[storyPanelIndex].text, profile.language)
       : getSpeechText(currentEx.prompt, profile.language);
 
+  // Auto-narrate each new question or story panel
+  useEffect(() => {
+    if (showPause || feedback) return;
+    const timer = window.setTimeout(() => {
+      speakText(speechText, getSpeechLang(profile.language));
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [exIndex, storyPanelIndex, storyQuestionIndex, inStoryQuestions, showPause, feedback, speechText, profile.language]);
+
   return (
     <div className="app-frame" style={{ background: 'var(--color-background)' }}>
       {/* Upper band matching originating street */}
@@ -718,6 +727,7 @@ export const LessonRunner: React.FC<LessonRunnerProps> = ({
         <div
           role="dialog"
           aria-live="polite"
+          className="animate-fade-in"
           style={{
             position: 'fixed',
             inset: 0,
@@ -774,6 +784,7 @@ export const LessonRunner: React.FC<LessonRunnerProps> = ({
         <div
           role="dialog"
           aria-label="Lesson paused"
+          className="animate-fade-in"
           style={{
             position: 'fixed',
             inset: 0,

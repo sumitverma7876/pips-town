@@ -79,6 +79,7 @@ export const StreetMap: React.FC<StreetMapProps> = ({
       {selectedNode && (
         <div
           aria-hidden="true"
+          className="animate-fade-in"
           onClick={() => setSelectedNode(null)}
           style={{
             position: 'fixed',
@@ -385,14 +386,19 @@ export const StreetMap: React.FC<StreetMapProps> = ({
                           left: '50%',
                           transform: `translateX(calc(-50% - ${OFFSETS[i % OFFSETS.length] * 0.45}px))`,
                           width: 'min(296px, calc(100vw - 24px))',
-                          background: 'var(--color-paper)',
-                          borderRadius: 'var(--radius-lg)',
-                          padding: '16px',
-                          boxShadow: 'var(--shadow-card)',
-                          border: '2px solid oklch(0.88 0.03 80)',
                           zIndex: 60,
                         }}
                       >
+                        <div
+                          className="animate-pop"
+                          style={{
+                            background: 'var(--color-paper)',
+                            borderRadius: 'var(--radius-lg)',
+                            padding: '16px',
+                            boxShadow: 'var(--shadow-card)',
+                            border: '2px solid oklch(0.88 0.03 80)',
+                          }}
+                        >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
                           <div>
                             <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--color-ink-soft)', textTransform: 'uppercase' }}>
@@ -481,6 +487,7 @@ export const StreetMap: React.FC<StreetMapProps> = ({
                             )}
                           </div>
                         )}
+                        </div>
                       </div>
                     )}
                   </div>

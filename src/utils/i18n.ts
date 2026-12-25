@@ -7,8 +7,8 @@ export function getDisplayText(text: BilingualText, mode: LanguageMode): string 
 }
 
 export function getSpeechText(text: BilingualText, mode: LanguageMode): string {
-  // 'en' speaks English; 'hi' and 'hi-en' speak Hindi
-  return mode === 'en' ? text.en : text.hi;
+  if (mode === 'en') return text.en;
+  return text.hi;
 }
 
 export function getSpeechLang(mode: LanguageMode): string {
@@ -21,16 +21,19 @@ export function speakText(text: string, lang: string): void {
     const synth = window.speechSynthesis;
     synth.cancel();
     if (synth.paused) synth.resume();
-    const utterance = new SpeechSynthesisUtterance(text);
+    const normalizedText = lang.toLowerCase().startsWith('hi')
+      ? text.replace(/₹\s*(\d+)/g, '$1 rupaye')
+      : text.replace(/₹\s*(\d+)/g, '$1 rupees');
+    const utterance = new SpeechSynthesisUtterance(normalizedText);
     utterance.lang = lang;
     utterance.rate = 0.92;
     const voices = synth.getVoices();
-    const preferred =
+    const localMatch =
       voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ||
       voices.find((v) => v.lang.toLowerCase().startsWith(lang.split('-')[0].toLowerCase())) ||
       voices.find((v) => v.lang.toLowerCase().startsWith('en'));
-    if (preferred) {
-      utterance.voice = preferred;
+    if (localMatch) {
+      utterance.voice = localMatch;
     }
     synth.speak(utterance);
   } catch {
